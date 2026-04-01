@@ -1,31 +1,14 @@
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
+import { CtaShopNow } from './CtaShopNow'
 
 const nav = [
   { to: '/shop', label: 'Shop' },
-  { to: '/shop', label: 'Collection' },
   { to: '/#about', label: 'About' },
-  { to: '/shop', label: 'Lookbook' },
-  { to: '/#journal', label: 'Blog' },
+  { to: '/#science', label: 'Science' },
+  { to: '/#contact', label: 'Contact' },
 ]
-
-function IconSearch() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.35" aria-hidden>
-      <circle cx="11" cy="11" r="7" />
-      <path d="M20 20l-4-4" strokeLinecap="round" />
-    </svg>
-  )
-}
-
-function IconUser() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.35" aria-hidden>
-      <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z" />
-      <path d="M4 20a8 8 0 0 1 16 0" strokeLinecap="round" />
-    </svg>
-  )
-}
 
 function IconBag() {
   return (
@@ -38,37 +21,59 @@ function IconBag() {
 
 export function Header() {
   const { itemCount } = useCart()
+  const { pathname } = useLocation()
+  const onHome = pathname === '/'
+  const [solid, setSolid] = useState(!onHome)
+
+  useEffect(() => {
+    if (!onHome) {
+      setSolid(true)
+      return
+    }
+    const tick = () => setSolid(window.scrollY > 48)
+    tick()
+    window.addEventListener('scroll', tick, { passive: true })
+    return () => window.removeEventListener('scroll', tick)
+  }, [onHome])
+
+  const isLight = solid || !onHome
+  const fg = isLight ? '#0c0c0c' : '#ffffff'
+  const bg = isLight ? 'rgba(255,255,255,0.98)' : 'transparent'
+  const border = isLight ? '1px solid var(--color-border)' : '1px solid rgba(255,255,255,0.2)'
 
   return (
     <header
       style={{
-        position: 'sticky',
+        position: 'fixed',
         top: 0,
-        zIndex: 50,
+        left: 0,
+        right: 0,
+        zIndex: 100,
         height: 'var(--header-h)',
-        background: 'var(--color-dark)',
-        color: 'rgba(255,255,255,0.92)',
-        borderBottom: '1px solid rgba(255,255,255,0.06)',
+        background: bg,
+        color: fg,
+        borderBottom: border,
+        transition: 'background 0.2s, color 0.2s, border 0.2s',
       }}
     >
       <div
         className="inner"
         style={{
           height: '100%',
-          display: 'grid',
-          gridTemplateColumns: '1fr auto 1fr',
+          display: 'flex',
           alignItems: 'center',
+          justifyContent: 'space-between',
           gap: '1rem',
         }}
       >
         <Link
           to="/"
           style={{
-            fontWeight: 300,
-            fontSize: '1.05rem',
-            letterSpacing: '0.28em',
-            textTransform: 'uppercase',
-            justifySelf: 'start',
+            fontWeight: 400,
+            fontSize: '1rem',
+            letterSpacing: '0.02em',
+            color: fg,
+            flexShrink: 0,
           }}
         >
           olevya
@@ -78,34 +83,50 @@ export function Header() {
           aria-label="Main"
           style={{
             display: 'none',
-            gap: 'clamp(1rem, 2.5vw, 1.75rem)',
-            fontSize: '0.72rem',
-            fontWeight: 300,
-            letterSpacing: '0.14em',
+            gap: 'clamp(1.25rem, 3vw, 2rem)',
+            fontSize: '0.68rem',
+            fontWeight: 400,
+            letterSpacing: '0.16em',
             textTransform: 'uppercase',
+            color: fg,
+            position: 'absolute',
+            left: '50%',
+            transform: 'translateX(-50%)',
           }}
           className="header-nav"
         >
           {nav.map((item) => (
-            <Link key={item.label} to={item.to} style={{ opacity: 0.85 }}>
+            <Link key={item.label} to={item.to} style={{ opacity: 0.92 }}>
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1.1rem', justifySelf: 'end' }}>
-          <button type="button" aria-label="Search" style={{ color: 'inherit', padding: '4px' }}>
-            <IconSearch />
-          </button>
-          <button type="button" aria-label="Account" style={{ color: 'inherit', padding: '4px' }}>
-            <IconUser />
-          </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexShrink: 0 }}>
+          <div className="header-cta-wrap">
+            {onHome && !solid ? (
+              <CtaShopNow />
+            ) : (
+              <Link
+                to="/shop"
+                className="cta-shop"
+                style={{
+                  background: isLight ? 'var(--color-dark)' : 'var(--color-dark)',
+                }}
+              >
+                <span>Shop now</span>
+                <span className="cta-shop__arrow" aria-hidden>
+                  ↗
+                </span>
+              </Link>
+            )}
+          </div>
           <Link
             to="/cart"
             aria-label={`Shopping bag, ${itemCount} items`}
             style={{
-              color: 'inherit',
-              padding: '4px',
+              color: fg,
+              padding: '8px',
               position: 'relative',
               display: 'flex',
             }}
@@ -115,18 +136,18 @@ export function Header() {
               <span
                 style={{
                   position: 'absolute',
-                  top: -4,
-                  right: -6,
-                  minWidth: 16,
-                  height: 16,
-                  borderRadius: 999,
-                  background: '#fff',
-                  color: 'var(--color-dark)',
-                  fontSize: 10,
-                  fontWeight: 500,
+                  top: 2,
+                  right: 2,
+                  minWidth: 14,
+                  height: 14,
+                  background: isLight ? 'var(--color-dark)' : '#fff',
+                  color: isLight ? '#fff' : 'var(--color-dark)',
+                  fontSize: 9,
+                  fontWeight: 600,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
+                  borderRadius: 0,
                 }}
               >
                 {itemCount > 9 ? '9+' : itemCount}
@@ -137,8 +158,12 @@ export function Header() {
       </div>
 
       <style>{`
-        @media (min-width: 900px) {
+        @media (min-width: 860px) {
           .header-nav { display: flex !important; }
+        }
+        @media (max-width: 859px) {
+          .header-cta-wrap .cta-shop span:first-child { font-size: 0.6rem; padding-left: 0.65rem; }
+          .header-cta-wrap .cta-shop__arrow { width: 38px; height: 38px; min-height: 38px; }
         }
       `}</style>
     </header>

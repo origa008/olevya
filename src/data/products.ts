@@ -12,14 +12,17 @@ export type Product = {
   ingredients: string
 }
 
+/** Product photography: user assets image 6 and 7, alternated across SKUs */
+const IMG_6 = '/products/olevya-product-6.png'
+const IMG_7 = '/products/olevya-product-7.png'
+
 export const products: Product[] = [
   {
     id: '1',
     slug: 'velvet-dew-daily-lotion',
     name: 'Velvet Dew Daily Lotion',
     price: 42,
-    image:
-      'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=640&q=80',
+    image: IMG_6,
     badge: 'New',
     shortDescription: 'Fast-absorbing hydration with shea and jojoba.',
     description:
@@ -31,8 +34,7 @@ export const products: Product[] = [
     slug: 'moonlit-calm-restorative',
     name: 'Moonlit Calm Restorative',
     price: 48,
-    image:
-      'https://images.unsplash.com/photo-1571875257727-256c39da42cd?w=640&q=80',
+    image: IMG_7,
     badge: 'Best Seller',
     shortDescription: 'Evening ritual blend to calm dry, stressed skin.',
     description:
@@ -44,8 +46,7 @@ export const products: Product[] = [
     slug: 'citrus-veil-energizing',
     name: 'Citrus Veil Energizing',
     price: 38,
-    image:
-      'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=640&q=80',
+    image: IMG_6,
     shortDescription: 'Bright notes of yuzu and gentle AHA-free polish.',
     description:
       'Morning freshness in a bottle. Botanical oils and caffeine help skin look awake and smooth.',
@@ -56,8 +57,7 @@ export const products: Product[] = [
     slug: 'bare-mineral-sensitivity',
     name: 'Bare Mineral Sensitivity',
     price: 44,
-    image:
-      'https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=640&q=80',
+    image: IMG_7,
     badge: 'New',
     shortDescription: 'Fragrance-free, minimal ingredients for reactive skin.',
     description:

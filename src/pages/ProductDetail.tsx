@@ -11,11 +11,11 @@ export function ProductDetail() {
 
   if (!product) {
     return (
-      <div className="section-light" style={{ padding: '4rem var(--pad-x)' }}>
+      <div style={{ padding: '4rem var(--pad-x)' }}>
         <div className="inner">
           <p style={{ fontWeight: 300 }}>Product not found.</p>
-          <Link to="/shop" className="text-link" style={{ display: 'inline-block', marginTop: '1rem' }}>
-            Back to shop
+          <Link to="/shop" className="link-shop-row" style={{ marginTop: '1.25rem' }}>
+            Back to shop <span aria-hidden>→</span>
           </Link>
         </div>
       </div>
@@ -23,7 +23,7 @@ export function ProductDetail() {
   }
 
   return (
-    <div className="section-light" style={{ padding: 'clamp(2rem, 5vw, 3rem) 0 clamp(3rem, 8vw, 5rem)' }}>
+    <div style={{ background: '#fff', padding: 'clamp(2rem, 5vw, 3rem) 0 clamp(3rem, 8vw, 5rem)' }}>
       <div
         className="inner detail-grid"
         style={{
@@ -33,32 +33,24 @@ export function ProductDetail() {
           alignItems: 'start',
         }}
       >
-        <div style={{ borderRadius: 'var(--radius-card)', overflow: 'hidden', border: '1px solid rgba(0,0,0,0.06)' }}>
-          <img src={product.image} alt="" style={{ width: '100%', aspectRatio: '3/4', objectFit: 'cover' }} />
+        <div style={{ borderRadius: 0, overflow: 'hidden', border: '1px solid var(--color-border)' }}>
+          <img src={product.image} alt="" style={{ width: '100%', aspectRatio: '3/4', objectFit: 'cover', display: 'block' }} />
         </div>
 
         <div>
-          <p style={{ fontSize: '0.72rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-text-light-muted)', marginBottom: '0.75rem' }}>
+          <p style={{ fontSize: '0.65rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-text-muted)', marginBottom: '0.75rem' }}>
             olevya
           </p>
-          <h1
-            style={{
-              fontSize: 'clamp(1.75rem, 3vw, 2.5rem)',
-              fontWeight: 200,
-              marginBottom: '0.75rem',
-              color: 'var(--color-text-light)',
-              lineHeight: 1.1,
-            }}
-          >
-            {product.name}
+          <h1 className="section-title" style={{ fontSize: 'clamp(1.75rem, 3vw, 2.75rem)', marginBottom: '0.75rem' }}>
+            <span className="section-title__line">{product.name}</span>
           </h1>
-          <p style={{ fontSize: '1.1rem', fontWeight: 300, marginBottom: '1.25rem' }}>${product.price}</p>
-          <p style={{ fontSize: '0.95rem', fontWeight: 300, color: 'var(--color-text-light-muted)', lineHeight: 1.65, marginBottom: '1.5rem' }}>
+          <p style={{ fontSize: '1.05rem', fontWeight: 400, marginBottom: '1.25rem' }}>$ {product.price.toFixed(2)}</p>
+          <p style={{ fontSize: '0.92rem', fontWeight: 300, color: 'var(--color-text-muted)', lineHeight: 1.65, marginBottom: '1.5rem' }}>
             {product.description}
           </p>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
-            <label style={{ fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--color-text-light-muted)' }}>
+            <label style={{ fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-text-muted)' }}>
               Qty
             </label>
             <input
@@ -69,39 +61,40 @@ export function ProductDetail() {
               style={{
                 width: 72,
                 padding: '0.5rem 0.65rem',
-                borderRadius: 'var(--radius-card)',
-                border: '1px solid rgba(0,0,0,0.15)',
+                borderRadius: 0,
+                border: '1px solid var(--color-border)',
                 fontFamily: 'inherit',
-                fontWeight: 300,
+                fontWeight: 400,
               }}
             />
           </div>
 
           <button
             type="button"
-            className="btn-pill btn-pill--dark"
+            className="cta-shop"
             onClick={() => addItem(product, qty)}
             style={{ border: 'none', marginBottom: '1.5rem' }}
           >
-            Add to bag
+            <span>Add to bag</span>
+            <span className="cta-shop__arrow" aria-hidden>
+              ↗
+            </span>
           </button>
 
-          <div style={{ fontSize: '0.82rem', fontWeight: 300, color: 'var(--color-text-light-muted)', lineHeight: 1.65 }}>
-            <p style={{ margin: '0 0 0.5rem', fontWeight: 400, color: 'var(--color-text-light)' }}>Ingredients</p>
+          <div style={{ fontSize: '0.82rem', fontWeight: 300, color: 'var(--color-text-muted)', lineHeight: 1.65 }}>
+            <p style={{ margin: '0 0 0.5rem', fontWeight: 500, color: 'var(--color-text)' }}>Ingredients</p>
             <p style={{ margin: 0 }}>{product.ingredients}</p>
           </div>
 
-          <Link to="/shop" className="text-link" style={{ display: 'inline-block', marginTop: '2rem' }}>
-            ← All products
+          <Link to="/shop" className="link-shop-row" style={{ marginTop: '2rem' }}>
+            All products <span aria-hidden>→</span>
           </Link>
         </div>
       </div>
 
       <style>{`
         @media (max-width: 768px) {
-          .detail-grid {
-            grid-template-columns: 1fr !important;
-          }
+          .detail-grid { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </div>

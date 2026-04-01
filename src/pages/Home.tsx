@@ -1,18 +1,14 @@
 import { HeroSection } from '../components/home/HeroSection'
-import { ProductCarousel } from '../components/home/ProductCarousel'
-import { StatsSection } from '../components/home/StatsSection'
-import { BannerSection } from '../components/home/BannerSection'
-import { SplitSection } from '../components/home/SplitSection'
+import { RoutineSection } from '../components/home/RoutineSection'
+import { FreshCollectionSection } from '../components/home/FreshCollectionSection'
 import { TestimonialsSection } from '../components/home/TestimonialsSection'
 
 export function Home() {
   return (
     <>
       <HeroSection />
-      <ProductCarousel />
-      <StatsSection />
-      <BannerSection />
-      <SplitSection />
+      <RoutineSection />
+      <FreshCollectionSection />
       <TestimonialsSection />
     </>
   )
